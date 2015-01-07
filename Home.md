@@ -37,7 +37,7 @@ The experimental procedure is as follows:
   1. Section 4.2.1: A visualization of the rank correlation between bag-level and instance-level performance of the multi-instance algorithms.
   2. Section 4.2.2: Latex tables for the probabilistic analysis.
   3. Section 4.3.2: Scatter plots comparing bag-level and instance-level performance of the multi-instance algorithms for each learner over all datasets.
-  4. Section 5 Scatter plots comparing instance-level performance of the multi-instance algorithms with the performance of the single-instance algorithms for each learner combination (Table 9) over all datasets.
+  4. Section 5: Scatter plots comparing instance-level performance of the multi-instance algorithms with the performance of the single-instance algorithms for each learner combination (Table 9) over all datasets.
 
 ##Running
 
