@@ -78,8 +78,13 @@ Computing performance metrics (Accuracy, AUC and weighted accuracy) is accomplis
 
 ### Creating plots and tables
 
- 1. Section 4.2.1: Visualization of rank correlation between bag-level and instance-level performance: **linkedColumns.py**
+ 1. Section 4.2.1: Visualization of rank correlation between bag-level and instance-level performance: **linkedColumns.py**.
+ 
  2. Section 4.2.2: Latex tables for the probabilistic analysis: **probabilisticAnalysis.py**
+ 
  3. Section 4.3.2: Scatter plots comparing bag-level and instance-level performance: **scatter.py**
+ 
  4. Section 5 Scatter plots comparing performance of multi-instance and single-instance algorithms: **scatter.py**
+
+See the docstrings for the usage instructions of these scripts.
    
