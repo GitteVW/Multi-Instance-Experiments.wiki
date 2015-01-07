@@ -16,16 +16,28 @@ The experiments were tested on Ubuntu 12.04 with the following software installe
 * [Matplotlib] (matplotlib.org) 1.3.1
 * [pyPdf] (http://pybrary.net/pyPdf/) 1.13
 
-##Running 
+##Datasets
+
+The sources of the datasets described in Section 4.1.1:
+* SIVAL: [AMIL: Active Multiple-Instance Library](http://pages.cs.wisc.edu/~bsettles/amil/)
+* Newsgroup: [Text Data for Multi-Instance Learning by LAMBDA, Nanjing University](http://lamda.nju.edu.cn/data_MItext.ashx)
+* The [UCI repository] (http://archive.ics.uci.edu/ml/)
+
+The SIVAL datasets can be used with the Python scripts as downloaded from the 'AMIL: Active Multiple-Instance Library' webpage above. A preprocessed version of the Newsgroup and UCI multi-instance datasets can be found in the 'Data' folder of this repository.
+
+##Overview
 
 The experimental procedure is as follows:
- 1. In order to perform 10-fold cross-validation, each dataset is split into ten separate datasets that are balanced on the bag-level. The datasets are saved in ARFF format.
- 2. Each learner is run on each 10-fold cross-validation split. For each run, 9 folds are merged into a single dataset and the leftover fold is used as a test fold. The individual predictions and the corresponding correct labels are saved in a separate file for each test fold. Two types of experiments are run:
+ 1. Each original dataset is split into ten partitions that are balanced on the bag-level. The datasets are saved in ARFF format.
+ 2. Each learner is evaluated using 10-fold cross-validation. For each of the 10 evaluations, 9 partitions are merged into a single dataset and the leftover fold is used as a test fold. For each of the 10 runs, the individual prediction probabilities together with the corresponding correct labels are saved in a separate file. Two types of experiments are run:
   1. Bag-level and instance-level performance of the multi-instance learners.
-  2. Performance of single-instance learners on one sided noisy data.
+  2. Performance of single-instance learners on one-sided noisy data.
  3. The 10-fold cross-validation results are used to compute performance metrics: Accuracy, AUC, and weighted accuracy (0.5*(TPR+TNR)).
- 4. The plots and tables in the paper can now be generated:
+ 4. The plots and tables in the paper are generated:
   1. Section 4.2.1: A visualization of the rank correlation between bag-level and instance-level performance of the multi-instance algorithms.
   2. Section 4.2.2: Latex tables for the probabilistic analysis.
   3. Section 4.3.2: Scatter plots comparing bag-level and instance-level performance of the multi-instance algorithms for each learner over all datasets.
   4. Section 5 Scatter plots comparing instance-level performance of the multi-instance algorithms with the performance of the single-instance algorithms for each learner combination (Table 9) over all datasets.
+
+##Running
+
