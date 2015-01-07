@@ -84,7 +84,7 @@ Computing performance metrics (Accuracy, AUC and weighted accuracy) is accomplis
  
  3. Section 4.3.2: Scatter plots comparing bag-level and instance-level performance: **scatter.py**
  
- 4. Section 5 Scatter plots comparing performance of multi-instance and single-instance algorithms: **scatter.py**
+ 4. Section 5: Scatter plots comparing performance of multi-instance and single-instance algorithms: **scatter.py**
 
 See the docstrings for the usage instructions of these scripts.
    
