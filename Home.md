@@ -60,7 +60,7 @@ Run the script 'createDatasets_UCI_Text.py' from the terminal. To create the UCI
 
 For further instructions see the help and usage message of the script.
 
-### Evalation of the algorithms
+### Evaluation of the algorithms
 
 Run the script 'evaluation.py' from the terminal. Two examples are given below. To compare bag-level and instance-level performance, the multi-instance algorithms are in both cases trained on the same dataset, and evaluated on the same test set that is presented in two different forms: one with regular bags, and one with a single instance per bag. This is accomplished by specifying two data paths to the script: 'dataPath' contains the datasets that are used for training and testing. 'dataPath2' contains the data in the second test format. A similar procedure is followed for the experiments comparing single-instance with multi-instance learners. Two usage examples are given below.
 
@@ -69,4 +69,17 @@ Run the script 'evaluation.py' from the terminal. Two examples are given below. 
     python ./evaluation.py --datatype 'Noisy' --outPath '/home/me/experimentResults' --dataPath '/home/me/data_text/SingleInstance_Noisy' --dataPath2 '/home/me/data_text/SingleInstance_CorrectLabels'
 
 For further instructions see the help and usage message of the script.
+
+### Postprocessing
+
+Computing performance metrics (Accuracy, AUC and weighted accuracy) is accomplished with 'processExperimentResults.py'. Example:
+
+    python ./processExperimentResults.py --inDir '/home/me//Results/raw_uci_baglevel/Path1'  --outDir  '/home/me/Results/processed_uci/BagData_Regular' --datasetType 'uci' --algorithmType 'BagLevel'
+
+### Creating plots and tables
+
+ 1. Section 4.2.1: Visualization of rank correlation between bag-level and instance-level performance: **linkedColumns.py**
+ 2. Section 4.2.2: Latex tables for the probabilistic analysis: **probabilisticAnalysis.py**
+ 3. Section 4.3.2: Scatter plots comparing bag-level and instance-level performance: **scatter.py**
+ 4. Section 5 Scatter plots comparing performance of multi-instance and single-instance algorithms: **scatter.py**
    
