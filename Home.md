@@ -41,3 +41,13 @@ The experimental procedure is as follows:
 
 ##Running
 
+### Preparing the SIVAL data for 10-fold cross-validation
+ 1. Run the script 'toArffSIVAL.py' to convert the SIVAL data to ARFF format. In the script, use the run function as described by the docstring. The input are the original SIVAL datasets as downloaded from the 'AMIL: Active Multiple-Instance Library'
+ 2. Run 'createDatasetsSIVAL.py'. This script can be run from the terminal. For usage instructions use the help flag
+ 
+### Preparing the Newsgroup and UCI datasets for 10-fold cross-validation
+**Newsgroup**
+**UCI**
+
+### 
+   
