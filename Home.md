@@ -44,16 +44,27 @@ The experimental procedure is as follows:
 ### Preparing the SIVAL data for 10-fold cross-validation
 
  1. Run the script 'toArffSIVAL.py' to convert the SIVAL data to ARFF format. In the script, use the run function as described by the docstring. The input are the original SIVAL datasets as downloaded from the 'AMIL: Active Multiple-Instance Library'
- 2. Run 'createDatasetsSIVAL.py'. This script can be run from the terminal. For further instructions see the help and usage message of the script.
+ 2. Run 'createDatasetsSIVAL.py'. This script can be run from the terminal. For further instructions see the help and usage message of the script. 
+
+Four types of datasets are created, each in their own subdirectory:
+* **BagData_OnePerBag** contains the ARFF multi-instance datasets with a single instance per bag.
+* **BagData_Regular** contains the ARFF multi-instance datasets with multiple instances per bag.
+* **SingleInstance_CorrectLabels** contains single-instance ARFF datasets, where the instances are correctly labeled. 
+* **SingleInstance_Noisy** contains single-instance ARFF datasets where the instances are labeled with the label from the bag from which they originate. These are the 'one-sided' noisy datasets from Section 5.
  
 ### Preparing the Newsgroup and UCI datasets for 10-fold cross-validation
 
-Run the script 'createDatasets_UCI_Text.py' from the terminal. To create the UCI datasets set 'datasetType' to 'uci'. To create the Newsgroup datasets set it to 'text'.
+Run the script 'createDatasets_UCI_Text.py' from the terminal. To create the UCI datasets set 'datasetType' to 'uci'. To create the Newsgroup datasets set it to 'text'. Similarly as for the SIVAL datasets, four different types of datasets are created, each in their own subdirectory.
 
     python ./createDatasets_UCI_Text.py --inDir  '/home/me/OriginalDataFolder' --outDir '/home/me/outputFolder' --datasetType 'uci'   
 
 For further instructions see the help and usage message of the script.
 
+### Evalation of the algorithms
 
-### 
+Run the script 'evaluation.py' from the terminal. An example is given below. For further instructions see the help and usage message of the script.
+
+    python ./evaluation.py --labels 'talk_politics_guns' --datatype 'BagLevel' --outPath '/home/me/experimentResults' --dataPath '/home/me/data_text/BagData_Regular' --dataPath2 '/home/me/data_text/BagData_OnePerBag' --classifiers 'MILR' 'MIRI' --folds 1 2 3 4 5
+
+    python ./evaluation.py --datatype 'Noisy' --outPath '/home/me/experimentResults' --dataPath '/home/me/data_text/SingleInstance_Noisy' --dataPath2 '/home/me/data_text/SingleInstance_CorrectLabels'
    
