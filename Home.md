@@ -1,0 +1,31 @@
+#Multi-Instance-Experiments
+
+By Gitte Vanwinckelen (gitte.vanwinckelen at cs.kuleuven.be)
+
+##Overview
+
+This repository contains the Python implementation for the experiments in:
+>''Instance-level accuracy versus bag-level accuracy in multi-instance learning''. Gitte Vanwinckelen, Vinicius Tragante Do O, Daan Fierens and Hendrik Blockeel. Data Mining and Knowledge Discovery (accepted 2014)
+
+##Dependencies
+
+The experiments were tested on Ubuntu 12.04 with the following software installed:
+* [Python 2.7] (https://www.python.org/download/releases/2.7/)
+* [Numpy] (http://www.numpy.org/) 1.8.1
+* [Scipy] (www.scipy.org) 0.13.3
+* [Matplotlib] (matplotlib.org) 1.3.1
+* [pyPdf] (http://pybrary.net/pyPdf/) 1.13
+
+##Running 
+
+The experimental procedure is as follows:
+ 1. In order to perform 10-fold cross-validation, each dataset is split into ten separate datasets that are balanced on the bag-level. The datasets are saved in ARFF format.
+ 2. Each learner is run on each 10-fold cross-validation split. For each run, 9 folds are merged into a single dataset and the leftover fold is used as a test fold. The individual predictions and the corresponding correct labels are saved in a separate file for each test fold. Two types of experiments are run:
+  1. Bag-level and instance-level performance of the multi-instance learners.
+  2. Performance of single-instance learners on one sided noisy data.
+ 3. The 10-fold cross-validation results are used to compute performance metrics: Accuracy, AUC, and weighted accuracy (0.5*(TPR+TNR)).
+ 4. The plots and tables in the paper can now be generated:
+  1. Section 4.2.1: A visualization of the rank correlation between bag-level and instance-level performance of the multi-instance algorithms.
+  2. Section 4.2.2: Latex tables for the probabilistic analysis.
+  3. Section 4.3.2: Scatter plots comparing bag-level and instance-level performance of the multi-instance algorithms for each learner over all datasets.
+  4. Section 5 Scatter plots comparing instance-level performance of the multi-instance algorithms with the performance of the single-instance algorithms for each learner combination (Table 9) over all datasets.
