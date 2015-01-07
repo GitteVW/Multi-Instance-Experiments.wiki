@@ -62,9 +62,11 @@ For further instructions see the help and usage message of the script.
 
 ### Evalation of the algorithms
 
-Run the script 'evaluation.py' from the terminal. An example is given below. For further instructions see the help and usage message of the script.
+Run the script 'evaluation.py' from the terminal. Two examples are given below. To compare bag-level and instance-level performance, the multi-instance algorithms are in both cases trained on the same dataset, and evaluated on the same test set that is presented in two different forms: one with regular bags, and one with a single instance per bag. This is accomplished by specifying two data paths to the script: 'dataPath' contains the datasets that are used for training and testing. 'dataPath2' contains the data in the second test format. A similar procedure is followed for the experiments comparing single-instance with multi-instance learners. Two usage examples are given below.
 
     python ./evaluation.py --labels 'talk_politics_guns' --datatype 'BagLevel' --outPath '/home/me/experimentResults' --dataPath '/home/me/data_text/BagData_Regular' --dataPath2 '/home/me/data_text/BagData_OnePerBag' --classifiers 'MILR' 'MIRI' --folds 1 2 3 4 5
 
     python ./evaluation.py --datatype 'Noisy' --outPath '/home/me/experimentResults' --dataPath '/home/me/data_text/SingleInstance_Noisy' --dataPath2 '/home/me/data_text/SingleInstance_CorrectLabels'
+
+For further instructions see the help and usage message of the script.
    
